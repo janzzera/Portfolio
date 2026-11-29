@@ -376,6 +376,10 @@ ul, ol {
   gap: var(--space-16);
 }
 
+Footer {
+  padding-bottom: var(--space-8);
+}
+
 .intro-section {
   padding-bottom: var(--space-8);
   border-bottom: 1px solid var(--color-border);
@@ -943,6 +947,10 @@ ul, ol {
     padding: var(--space-8) var(--space-4);
     gap: var(--space-12);
   }
+
+  Footer {
+  padding-bottom: var(--space-4);
+}
 
   .hero-statement {
     font-size: 1.3rem;

@@ -1,16 +1,18 @@
 import Carousel from "./Carousel";
 import { projects } from "../data/projects";
+import { useState } from "react";
 
 function ProjectCard() {
+    const [openId, setOpenId] = useState(null);
 
     return (
         <>
         {
         projects.map((project, index) => (
-            <article className="project-row" id="project-onetap">
+            <article key={project.id} className="project-row" id="project-onetap">
                 <div className="project-row-header">
                     <div className="project-title-group">
-                    <span className="project-index">{index++}</span>
+                    <span className="project-index">{index+1}</span>
                     <div>
                         <h3 className="project-name">
                         {project.name}
@@ -34,11 +36,12 @@ function ProjectCard() {
                 <div className="project-tech-tags" aria-label="Technologies used">
                     {
                         project.tech.map((tech) => 
-                            <span className="tech-tag">{tech}</span>
+                            <span key={tech} className="tech-tag">{tech}</span>
                     )}
                 </div>
 
-                <details className="project-details">
+                <details className="project-details" open={openId === project.id}
+                    onToggle={(e) => e.currentTarget.open ? setOpenId(project.id) : openId === project.id && setOpenId(null)}>
                     <summary className="details-toggle">
                         <span>Under the hood</span>
                         <svg className="chevron-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -47,7 +50,7 @@ function ProjectCard() {
                         <div className="specs-grid">
                             {
                                 project.specs.map((spec) =>
-                                    <div className="spec-card">
+                                    <div key={spec.label} className="spec-card">
                                         <span className="spec-label">{spec.label}</span>
                                         <p className="spec-value">{spec.value}</p>
                                     </div>
@@ -56,16 +59,10 @@ function ProjectCard() {
                         </div>
                         {
                             project.screenshots.length != 0 && 
-                                <Carousel>
-                                    {
-                                        project.screenshots.map((screenshot) => (
-                                            <div className="carousel-slide active">
-                                                <img src={screenshot} alt="App Screenshot" loading="lazy"/>
-                                            </div>
-                                        )
-                                        )
-                                    }
-                                </Carousel>
+                                <Carousel
+                                    images={project.screenshots}
+                                    name={project.name}
+                                />
                         }
                         
                     </div>

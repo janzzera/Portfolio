@@ -12,10 +12,12 @@ function App() {
     return (
         <>
             <Header />
-            <Intro />
-            <ProjectList />
-            <Stack />
-            <Contact />
+            <main id="main-content" className="main-content">
+                <Intro />
+                <ProjectList />
+                <Stack />
+                <Contact />
+            </main>
             <Footer />
             <Toast />
         </>

@@ -15,7 +15,7 @@ function Stack() {
                 <ul className="stack-items">
                     {
                         stack.languages.map((language) => 
-                            <li><strong>{language.name}</strong>: {language.description}</li>
+                            <li key={language.name}><strong>{language.name}</strong>: {language.description}</li>
                         )
                     }
                 </ul>
@@ -26,7 +26,7 @@ function Stack() {
                 <ul className="stack-items">
                     {
                         stack.frameworksLibraries.map((item) => 
-                            <li><strong>{item.name}</strong>: {item.description}</li>
+                            <li key={item.name}><strong>{item.name}</strong>: {item.description}</li>
                         )
                     }
                 </ul>
@@ -37,7 +37,7 @@ function Stack() {
                 <ul className="stack-items">
                     {
                         stack.dataTooling.map((tool) => 
-                            <li><strong>{tool.name}</strong>: {tool.description}</li>
+                            <li key={tool.name}><strong>{tool.name}</strong>: {tool.description}</li>
                         )
                     }
                 </ul>
